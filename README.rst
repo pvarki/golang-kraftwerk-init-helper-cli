@@ -11,9 +11,10 @@ Certificate keys
   kw_product_init init /pvarki/kraftwerk-init.json
   kw_product_init init --keytype EC --keybits 384 /pvarki/kraftwerk-init.json
 
-``--keytype`` is case-insensitive. EC supports 256, 384 and 521 bits; RSA defaults
-to 4096 bits and requires at least 2048. CSRs include the product DNS name
-as a subject alternative name and request both client and server authentication.
+``--keytype`` is case-insensitive. EC defaults to 384 bits and also supports
+521 bits. RSA defaults to 4096 bits and requires at least 2048. CSRs include the
+product DNS name as a subject alternative name and request both client and
+server authentication.
 
 ``renew`` refreshes the CSR using the existing key and certificate CN, adding a
 DNS SAN for older identities. It uses RMAPI's mTLS renewal endpoint and does not

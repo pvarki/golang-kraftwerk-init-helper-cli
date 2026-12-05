@@ -29,7 +29,7 @@ func TestInitKeyTypes(t *testing.T) {
 		rsa  bool
 	}{
 		{name: "default RSA", bits: 4096, rsa: true},
-		{name: "default EC size", args: []string{"--keytype", "EC"}, bits: 256},
+		{name: "default EC size", args: []string{"--keytype", "EC"}, bits: 384},
 		{name: "EC 384", args: []string{"--keytype", "ec", "--keybits", "384"}, bits: 384},
 		{name: "EC 521", args: []string{"--keytype", "EC", "--keybits", "521"}, bits: 521},
 		{name: "RSA 2048", args: []string{"--keytype", "rsa", "--keybits", "2048"}, bits: 2048, rsa: true},
@@ -82,7 +82,7 @@ func TestInitKeyTypes(t *testing.T) {
 				}
 				// Issue a certificate to the submitted key, then load it with the saved
 				// private key below to verify interoperable PEM output for both algorithms.
-				issuerKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+				issuerKey, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 				if err != nil {
 					t.Error(err)
 					w.WriteHeader(http.StatusInternalServerError)
@@ -166,7 +166,7 @@ func TestInvalidKeyOptions(t *testing.T) {
 	for _, tc := range []struct {
 		keytype string
 		bits    int
-	}{{"DSA", 0}, {"EC", 4096}, {"EC", -1}, {"RSA", 1024}} {
+	}{{"DSA", 0}, {"EC", 256}, {"EC", 4096}, {"EC", -1}, {"RSA", 1024}} {
 		if _, err := createKeyPair(t.TempDir(), tc.keytype, tc.bits); err == nil {
 			t.Errorf("accepted invalid key options: %v", tc)
 		}
