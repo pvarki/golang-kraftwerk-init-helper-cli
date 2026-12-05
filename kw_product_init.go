@@ -32,7 +32,7 @@ import (
 var Rev = ""
 
 // Version is incremented using bump2version
-const Version = "1.4.1+261027"
+const Version = "1.5.0+261205"
 
 func fileExist(pth string) bool {
 	if _, err := os.Stat(pth); err == nil {
