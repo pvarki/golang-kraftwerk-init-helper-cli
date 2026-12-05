@@ -140,7 +140,7 @@ func newApp() *cli.App {
 					&cli.StringFlag{
 						Name:  "keytype",
 						Usage: "Private key algorithm: EC or RSA",
-						Value: "EC",
+						Value: "RSA",
 					},
 					&cli.IntFlag{
 						Name:  "keybits",
