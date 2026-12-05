@@ -32,7 +32,7 @@ import (
 var Rev = ""
 
 // Version is incremented using bump2version
-const Version = "1.4.1+261027"
+const Version = "1.5.0+261205"
 
 func fileExist(pth string) bool {
 	if _, err := os.Stat(pth); err == nil {
@@ -140,11 +140,11 @@ func newApp() *cli.App {
 					&cli.StringFlag{
 						Name:  "keytype",
 						Usage: "Private key algorithm: EC or RSA",
-						Value: "EC",
+						Value: "RSA",
 					},
 					&cli.IntFlag{
 						Name:  "keybits",
-						Usage: "Private key size (default: EC 256, RSA 4096); EC supports 256, 384 or 521",
+						Usage: "Private key size (default: EC 384, RSA 4096); EC supports 384 or 521",
 					},
 				},
 				Action: initAction,
@@ -621,17 +621,15 @@ func createKeyPair(datapath string, keytype string, keybits int) (crypto.Signer,
 		}
 	case "EC":
 		if keybits == 0 {
-			keybits = 256
+			keybits = 384
 		}
 		switch keybits {
-		case 256:
-			curve = elliptic.P256()
 		case 384:
 			curve = elliptic.P384()
 		case 521:
 			curve = elliptic.P521()
 		default:
-			return nil, fmt.Errorf("EC keybits must be 256, 384 or 521")
+			return nil, fmt.Errorf("EC keybits must be 384 or 521")
 		}
 	default:
 		return nil, fmt.Errorf("keytype must be EC or RSA")
